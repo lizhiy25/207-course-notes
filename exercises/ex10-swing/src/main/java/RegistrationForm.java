@@ -1,4 +1,7 @@
+import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -32,13 +35,26 @@ public class RegistrationForm {
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
+    JPanel panel = new JPanel(new BorderLayout(0, 8));
+    panel.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
+
+    JPanel fields = new JPanel(new GridLayout(2, 1, 0, 8));
+    JPanel firstNamePanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
+    firstNamePanel.add(new JLabel("First name:"));
+    firstNamePanel.add(new JTextField(12));
+    fields.add(firstNamePanel);
+
+    JPanel lastNamePanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
+    lastNamePanel.add(new JLabel("Last name:"));
+    lastNamePanel.add(new JTextField(12));
+    fields.add(lastNamePanel);
+
+    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 0));
+    buttons.add(new JButton("Submit"));
+    buttons.add(new JButton("Cancel"));
+
+    panel.add(fields, BorderLayout.CENTER);
+    panel.add(buttons, BorderLayout.SOUTH);
     return panel;
   }
 
